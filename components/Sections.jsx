@@ -14,9 +14,11 @@ export default function Sections({ news, results, tablesTitle, tables, src }) {
         {tables}
       </section>
       <p className="note">
-        {src.startsWith('football')
-          ? 'Данные: football-data.org. Таблицы и новости посчитаны по сыгранным матчам.'
-          : 'Демо-данные: счета сгенерированы для примера, а таблицы и новости посчитаны по ним. Для реальных данных добавьте FOOTBALL_DATA_KEY в файл .env.local.'}
+        {src === 'Supabase'
+          ? 'Данные: база Supabase. Таблицы и новости посчитаны по сыгранным матчам.'
+          : src.startsWith('football')
+            ? 'Данные: football-data.org. Таблицы и новости посчитаны по сыгранным матчам.'
+            : 'Демо-данные: счета сгенерированы для примера, а таблицы и новости посчитаны по ним.'}
       </p>
     </div></main>
   );
