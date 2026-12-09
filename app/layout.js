@@ -1,4 +1,5 @@
 import { Oswald, Inter } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import StadiumBg from '@/components/StadiumBg';
 import './globals.css';
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
         <div className="vignette" aria-hidden="true" />
         {children}
         <footer className="pad"><div className="wrap">Гол-Таблица · новости, результаты и таблицы топ-5 лиг и Лиги чемпионов</div></footer>
+        <Analytics />
       </body>
     </html>
   );
