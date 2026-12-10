@@ -7,9 +7,9 @@ export default function MatchCard({ m, i = 0 }) {
     <article className={'mc' + (live ? ' live' : fin ? '' : ' ns')} style={{ '--i': i }}>
       <div className="mc-top"><span>{m.ds}</span><span className="st">{fin ? 'Завершён' : live ? '● LIVE' : m.tbd ? 'время уточняется' : m.tm}</span></div>
       <div className="mc-body">
-        <div className={'tm' + (hw ? ' w' : aw ? ' lo' : '')}><Crest n={m.h} /><span className="nm">{m.h}</span></div>
+        <div className={'tm' + (hw ? ' w' : aw ? ' lo' : '')}><Crest n={m.h} src={m.hc} /><span className="nm">{m.h}</span></div>
         <div className="score">{fin || live ? <><b>{m.hs}</b><i>:</i><b>{m.as}</b></> : <em>vs</em>}</div>
-        <div className={'tm' + (aw ? ' w' : hw ? ' lo' : '')}><Crest n={m.a} /><span className="nm">{m.a}</span></div>
+        <div className={'tm' + (aw ? ' w' : hw ? ' lo' : '')}><Crest n={m.a} src={m.ac} /><span className="nm">{m.a}</span></div>
       </div>
     </article>
   );

@@ -16,7 +16,7 @@ export default function LeagueTable({ s }) {
               return (
                 <tr key={t.n}>
                   <td className={`pos z-${t.zone}`}>{i + 1}</td>
-                  <td className="l team"><Crest n={t.n} sm />{t.n}</td>
+                  <td className="l team"><Crest n={t.n} src={t.c} sm />{t.n}</td>
                   <td>{t.p}</td><td className="opt">{t.w}</td><td className="opt">{t.d}</td><td className="opt">{t.l}</td>
                   <td>{t.gf}:{t.ga}</td><td>{gd > 0 ? '+' : ''}{gd}</td><td className="pts">{t.pts}</td>
                   <td className="opt l"><span className="f">{t.f.slice(-5).map((x, j) => <i key={j} className={x}>{FORM[x]}</i>)}</span></td>
