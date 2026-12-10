@@ -6,7 +6,8 @@ import News from '@/components/News';
 import MatchCard from '@/components/MatchCard';
 import TablesTabs from '@/components/TablesTabs';
 
-export const dynamic = 'force-dynamic';
+// prebuilt page, refreshed in the background at most every 5 minutes (ISR): clicks get an instant response
+export const revalidate = 300;
 
 export default async function Home() {
   const { src, leagues } = await getLeagues();

@@ -6,7 +6,12 @@ import News from '@/components/News';
 import RoundResults from '@/components/RoundResults';
 import LeagueTable from '@/components/LeagueTable';
 
-export const dynamic = 'force-dynamic';
+// every league page is prebuilt and refreshed in the background at most every 5 minutes (ISR)
+export const revalidate = 300;
+export const dynamicParams = false; // unknown league -> 404
+export function generateStaticParams() {
+  return LG.map(l => ({ league: l.id }));
+}
 
 export async function generateMetadata({ params }) {
   const { league } = await params;

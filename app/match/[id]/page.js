@@ -5,7 +5,11 @@ import Header from '@/components/Header';
 import Crest from '@/components/Crest';
 import MatchCard from '@/components/MatchCard';
 
-export const dynamic = 'force-dynamic';
+// match pages are built on the first visit, then served from cache and refreshed every 2 minutes (ISR)
+export const revalidate = 120;
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
