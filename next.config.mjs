@@ -4,6 +4,8 @@ const nextConfig = {
     // Build all pages in one worker: they then share one data load (6 requests to football-data.org,
     // whose free plan allows 10 a minute) instead of every worker fetching on its own.
     staticGenerationMinPagesPerWorker: 25,
+    // a page whose data load still failed after the API retries gets one more try before the build fails
+    staticGenerationRetryCount: 1,
   },
 };
 
