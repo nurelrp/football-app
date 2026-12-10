@@ -44,7 +44,8 @@ export default async function MatchPage({ params }) {
   const m = await getMatch(id);
   if (!m) notFound();
 
-  const { src, leagues } = await getLeagues();
+  // standings are a bonus here: if they cannot be loaded right now the match page still renders
+  const { src, leagues } = await getLeagues().catch(() => ({ src: 'football-data.org', leagues: [] }));
   const lg = leagues.find(l => l.id === m.league.id);
   const rows = lg ? standings(lg).rows : [];
   const find = n => { const i = rows.findIndex(r => r.n === n); return i < 0 ? {} : { row: rows[i], pos: i + 1 }; };
