@@ -17,6 +17,7 @@ export default function Header({ nav, src }) {
           <button type="button" onClick={() => go('news')}>Новости</button>
           <button type="button" onClick={() => go('results')}>Результаты</button>
           <button type="button" onClick={() => go('tables')}>Таблицы</button>
+          {path !== '/' && <button type="button" onClick={() => go('scorers')}>Бомбардиры</button>}
         </nav>
         <span className="src">{src}</span>
       </div>
