@@ -89,8 +89,9 @@ export default async function MatchPage({ params }) {
 
         {m.events && played && (
           <section className="block">
-            <h2 className="sh"><span className="num">{num()}</span>Ход матча</h2>
+            <h2 className="sh"><span className="num">{num()}</span>{m.lineups ? 'Ход матча' : 'Голы'}</h2>
             <Timeline events={m.events} />
+            {m.eventsNote && <p className="note">{m.eventsNote}</p>}
           </section>
         )}
 
