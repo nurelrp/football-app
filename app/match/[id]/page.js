@@ -4,6 +4,7 @@ import { getMatch, getLeagues, standings, NAV, plural } from '@/lib/data';
 import Header from '@/components/Header';
 import Crest from '@/components/Crest';
 import MatchCard from '@/components/MatchCard';
+import { Scorers, Timeline, Lineups, BestPlayer, Stats } from '@/components/MatchDetails';
 
 // match pages are built on the first visit, then served from cache and refreshed every 2 minutes (ISR)
 export const revalidate = 120;
@@ -45,14 +46,17 @@ export default async function MatchPage({ params }) {
   if (!m) notFound();
 
   // standings are a bonus here: if they cannot be loaded right now the match page still renders
-  const { src, leagues } = await getLeagues().catch(() => ({ src: 'football-data.org', leagues: [] }));
+  const { src, leagues } = await getLeagues().catch(() => ({ src: '', leagues: [] }));
   const lg = leagues.find(l => l.id === m.league.id);
   const rows = lg ? standings(lg).rows : [];
   const find = n => { const i = rows.findIndex(r => r.n === n); return i < 0 ? {} : { row: rows[i], pos: i + 1 }; };
   const H = find(m.h), A = find(m.a);
 
   const fin = m.st === 'FT', played = fin || m.live, hw = fin && m.hs > m.as, aw = fin && m.as > m.hs;
-  const status = STATUS[m.status] || (m.tbd ? 'Время начала уточняется' : `Начало в ${m.tm}`);
+  const status = m.statusText || STATUS[m.status] || (m.tbd ? 'Время начала уточняется' : `Начало в ${m.tm}`);
+  // sections are numbered in the order they appear
+  let n = 0;
+  const num = () => String(++n).padStart(2, '0');
 
   return (
     <>
@@ -60,7 +64,7 @@ export default async function MatchPage({ params }) {
       <main className="pad"><div className="wrap">
         <nav className="crumbs" aria-label="Навигация">
           <Link href={m.league.id ? `/${m.league.id}` : '/'}>← {m.league.name || 'Все лиги'}</Link>
-          {m.round ? <span>{m.round}-й тур</span> : null}
+          {m.round ? <span>{m.round}-й тур</span> : m.roundName ? <span>{m.roundName}</span> : null}
         </nav>
 
         <section className={'mhero' + (m.live ? ' live' : '')} aria-label="Матч">
@@ -72,7 +76,8 @@ export default async function MatchPage({ params }) {
             </div>
             <div className={'mh-team' + (aw ? ' w' : hw ? ' lo' : '')}><Crest n={m.a} src={m.ac} /><h1>{m.a}</h1><small>гости</small></div>
           </div>
-          {played && m.hts && m.hts.home != null && <div className="mh-ht">1-й тайм {m.hts.home}:{m.hts.away}</div>}
+          {m.events && <Scorers events={m.events} />}
+          {played && m.hts && m.hts.home != null && <div className="mh-ht">1-й тайм {m.hts.home}:{m.hts.away}{m.pens ? ` · пенальти ${m.pens.home}:${m.pens.away}` : ''}</div>}
           <div className="mh-meta">
             <span>📅 {m.date}{m.tbd ? '' : `, ${m.tm}`}</span>
             {m.venue && <span>🏟 {m.venue}</span>}
@@ -80,8 +85,31 @@ export default async function MatchPage({ params }) {
           </div>
         </section>
 
+        {m.lineups && <BestPlayer lineups={m.lineups} h={m.h} a={m.a} />}
+
+        {m.events && played && (
+          <section className="block">
+            <h2 className="sh"><span className="num">{num()}</span>Ход матча</h2>
+            <Timeline events={m.events} />
+          </section>
+        )}
+
+        {m.lineups && (
+          <section className="block">
+            <h2 className="sh"><span className="num">{num()}</span>Составы и оценки</h2>
+            <Lineups lineups={m.lineups} h={m.h} a={m.a} events={m.events || []} />
+          </section>
+        )}
+
+        {m.stats?.length > 0 && (
+          <section className="block">
+            <h2 className="sh"><span className="num">{num()}</span>Статистика</h2>
+            <Stats stats={m.stats} />
+          </section>
+        )}
+
         <section className="block">
-          <h2 className="sh"><span className="num">01</span>Форма команд</h2>
+          <h2 className="sh"><span className="num">{num()}</span>Форма команд</h2>
           <div className="tf-grid">
             <TeamForm name={m.h} crest={m.hc} side="хозяева" {...H} />
             <TeamForm name={m.a} crest={m.ac} side="гости" {...A} />
@@ -89,7 +117,7 @@ export default async function MatchPage({ params }) {
         </section>
 
         <section className="block">
-          <h2 className="sh"><span className="num">02</span>Личные встречи</h2>
+          <h2 className="sh"><span className="num">{num()}</span>Личные встречи</h2>
           {m.h2h.length
             ? <div className="mgrid">{m.h2h.map((x, i) => <MatchCard m={x} i={i} key={x.id} />)}</div>
             : <p className="muted">Команды раньше не встречались.</p>}

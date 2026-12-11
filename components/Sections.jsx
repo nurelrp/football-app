@@ -22,6 +22,8 @@ export default function Sections({ news, results, tablesTitle, tables, scorers, 
       <p className="note">
         {src === 'Supabase'
           ? 'Данные: база Supabase. Таблицы и новости посчитаны по сыгранным матчам.'
+          : src.startsWith('API-Football')
+            ? `Данные: ${src}. Это последний сезон, который API-Football отдаёт на бесплатном тарифе. Таблицы и новости посчитаны по сыгранным матчам. Время — по Бишкеку.`
           : src.startsWith('football')
             ? 'Данные: football-data.org. Таблицы и новости посчитаны по сыгранным матчам. Время матчей — по Бишкеку.'
             : 'Демо-данные: счета сгенерированы для примера, а таблицы и новости посчитаны по ним.'}
